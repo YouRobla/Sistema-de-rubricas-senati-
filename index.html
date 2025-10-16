@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rúbrica de Evaluación - Desarrollador Frontend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid #ddd;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 40px;
+            border-bottom: 3px solid #34495e;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .instructions {
+            background: #f9f9f9;
+            border-left: 4px solid #2c3e50;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: normal;
+        }
+
+        .instructions p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 40px;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #34495e;
+            color: white;
+        }
+
+        th {
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: normal;
+            font-size: 0.9em;
+            border-right: 1px solid #4a5f7f;
+        }
+
+        th:first-child {
+            text-align: left;
+            min-width: 250px;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        td {
+            padding: 0;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        td:first-child {
+            padding: 20px;
+            font-weight: normal;
+            color: #2c3e50;
+            font-size: 0.95em;
+            background: #fafafa;
+            border-right: 2px solid #ddd;
+        }
+
+        td:first-child strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+
+        td:first-child small {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        .cell-content {
+            padding: 20px 15px;
+            cursor: pointer;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: background 0.2s ease;
+            position: relative;
+        }
+
+        .cell-content:hover {
+            background: #f5f5f5;
+        }
+
+        .cell-content.selected {
+            background: #e8f4f8;
+            border: 2px solid #2c3e50;
+        }
+
+        .cell-content.selected::before {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .score-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #2c3e50;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .level-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            padding-left: 35px;
+        }
+
+        .level-desc {
+            font-size: 0.85em;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .results-section {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .results-section h2 {
+            font-size: 1.5em;
+            font-weight: normal;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        .result-card h4 {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-card .value {
+            font-size: 2em;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .criteria-breakdown {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        .criteria-breakdown h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: normal;
+            color: #2c3e50;
+        }
+
+        .criteria-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .criteria-item:last-child {
+            border-bottom: none;
+        }
+
+        .criteria-name {
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .criteria-score {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2c3e50;
+            transition: width 0.3s ease;
+        }
+
+        .final-evaluation {
+            background: white;
+            border: 2px solid #2c3e50;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .final-evaluation h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .final-grade {
+            font-size: 3em;
+            color: #2c3e50;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .final-level {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-start;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 0.95em;
+            border: 1px solid #2c3e50;
+            background: white;
+            color: #2c3e50;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1a252f;
+            border-color: #1a252f;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            th, td {
+                font-size: 0.8em;
+                padding: 10px 8px;
+            }
+
+            .cell-content {
+                min-height: 80px;
+                padding: 15px 10px;
+            }
+
+            .final-grade {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Rúbrica de Evaluación - Desarrollador Frontend</h1>
+            <p>Sistema de Evaluación de Competencias Técnicas y Profesionales</p>
+        </div>
+
+        <div class="content">
+            <div class="instructions">
+                <h3>Instrucciones de Evaluación</h3>
+                <p>Seleccione el nivel correspondiente para cada criterio haciendo clic en la celda apropiada. La puntuación total se calculará automáticamente sobre 20 puntos. Cada criterio representa el 25% de la evaluación total.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Criterio de Evaluación</th>
+                            <th>Excelente<br>(5 puntos)</th>
+                            <th>Bueno<br>(4 puntos)</th>
+                            <th>Satisfactorio<br>(3 puntos)</th>
+                            <th>Insuficiente<br>(1 punto)</th>
+                            <th>No Entregado<br>(0 puntos)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Conocimientos Técnicos -->
+                        <tr>
+                            <td>
+                                <strong>1. Conocimientos Técnicos</strong>
+                                <small>HTML, CSS, JavaScript, Frameworks</small>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="tecnico" data-score="5">
+                                    <div class="score-badge">5</div>
+                                    <div class="level-title">Dominio Excepcional</div>
+                                    <div class="level-desc">Dominio de HTML5, CSS3 y JavaScript moderno (ES6+). Implementa soluciones complejas con código limpio y optimizado. Conoce profundamente frameworks modernos.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="tecnico" data-score="4">
+                                    <div class="score-badge">4</div>
+                                    <div class="level-title">Sólido Conocimiento</div>
+                                    <div class="level-desc">Sólido conocimiento de tecnologías frontend. Desarrolla aplicaciones funcionales con buenas prácticas. Maneja responsive design y DOM.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="tecnico" data-score="3">
+                                    <div class="score-badge">3</div>
+                                    <div class="level-title">Fundamentos Adecuados</div>
+                                    <div class="level-desc">Comprende fundamentos de HTML, CSS y JavaScript. Crea páginas web funcionales básicas. Requiere supervisión ocasional.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="tecnico" data-score="1">
+                                    <div class="score-badge">1</div>
+                                    <div class="level-title">Conocimiento Limitado</div>
+                                    <div class="level-desc">Conocimientos básicos limitados. Código con errores frecuentes. Requiere ayuda constante y capacitación significativa.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="tecnico" data-score="0">
+                                    <div class="score-badge">0</div>
+                                    <div class="level-title">Sin Evidencia</div>
+                                    <div class="level-desc">No demuestra conocimientos técnicos aplicables. Incapaz de completar tareas básicas de desarrollo.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Metodología -->
+                        <tr>
+                            <td>
+                                <strong>2. Metodología de Trabajo</strong>
+                                <small>Procesos, Control de Versiones, Testing</small>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="metodologia" data-score="5">
+                                    <div class="score-badge">5</div>
+                                    <div class="level-title">Metodología Ejemplar</div>
+                                    <div class="level-desc">Aplica metodologías ágiles de forma excepcional. Git avanzado, implementa testing completo. Documenta exhaustivamente y mantiene estándares elevados.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="metodologia" data-score="4">
+                                    <div class="score-badge">4</div>
+                                    <div class="level-title">Buenas Prácticas</div>
+                                    <div class="level-desc">Comprende y aplica metodologías ágiles. Maneja Git correctamente. Código organizado con documentación relevante. Testing básico.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="metodologia" data-score="3">
+                                    <div class="score-badge">3</div>
+                                    <div class="level-title">Proceso Básico</div>
+                                    <div class="level-desc">Conoce conceptos básicos de metodologías ágiles. Usa Git para tareas simples. Organización básica del código.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="metodologia" data-score="1">
+                                    <div class="score-badge">1</div>
+                                    <div class="level-title">Metodología Deficiente</div>
+                                    <div class="level-desc">Trabajo desorganizado. Uso muy limitado de control de versiones. No aplica prácticas de testing. Supervisión constante.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="metodologia" data-score="0">
+                                    <div class="score-badge">0</div>
+                                    <div class="level-title">Sin Proceso</div>
+                                    <div class="level-desc">No demuestra comprensión de metodologías. No utiliza herramientas de control de versiones.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Competencias Personales -->
+                        <tr>
+                            <td>
+                                <strong>3. Competencias Personales</strong>
+                                <small>Comunicación, Trabajo en Equipo, Proactividad</small>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="personal" data-score="5">
+                                    <div class="score-badge">5</div>
+                                    <div class="level-title">Liderazgo Sobresaliente</div>
+                                    <div class="level-desc">Comunicación excepcional. Lidera iniciativas y anticipa problemas. Colaboración ejemplar, comparte conocimientos y motiva al equipo.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="personal" data-score="4">
+                                    <div class="score-badge">4</div>
+                                    <div class="level-title">Colaboración Efectiva</div>
+                                    <div class="level-desc">Comunica efectivamente con el equipo. Participa activamente y muestra iniciativa. Buena gestión del tiempo y adaptabilidad.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="personal" data-score="3">
+                                    <div class="score-badge">3</div>
+                                    <div class="level-title">Desempeño Adecuado</div>
+                                    <div class="level-desc">Comunicación básica adecuada. Cumple con responsabilidades asignadas. Trabaja cooperativamente, gestión del tiempo aceptable.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="personal" data-score="1">
+                                    <div class="score-badge">1</div>
+                                    <div class="level-title">Competencias Limitadas</div>
+                                    <div class="level-desc">Comunicación deficiente. Participación mínima. Falta de iniciativa y dificultades para trabajar colaborativamente.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="personal" data-score="0">
+                                    <div class="score-badge">0</div>
+                                    <div class="level-title">Sin Participación</div>
+                                    <div class="level-desc">No participa en actividades del equipo. No demuestra competencias necesarias para el rol.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Ejecución y Calidad -->
+                        <tr>
+                            <td>
+                                <strong>4. Ejecución y Calidad del Proyecto</strong>
+                                <small>UI/UX, Performance, Cumplimiento de Requisitos</small>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="ejecucion" data-score="5">
+                                    <div class="score-badge">5</div>
+                                    <div class="level-title">Calidad Excepcional</div>
+                                    <div class="level-desc">Supera expectativas. UI excepcional con UX intuitiva. Performance optimizado. Sin bugs críticos. Cumple plazos anticipadamente.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="ejecucion" data-score="4">
+                                    <div class="score-badge">4</div>
+                                    <div class="level-title">Buena Calidad</div>
+                                    <div class="level-desc">Cumple requisitos. UI atractiva y UX funcional. Performance adecuado. Bugs menores resueltos rápidamente. Cumple plazos.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="ejecucion" data-score="3">
+                                    <div class="score-badge">3</div>
+                                    <div class="level-title">Calidad Aceptable</div>
+                                    <div class="level-desc">Cumple requisitos mínimos. UI básica aceptable. Performance aceptable. Algunos bugs menores. Generalmente cumple plazos.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="ejecucion" data-score="1">
+                                    <div class="score-badge">1</div>
+                                    <div class="level-title">Calidad Insuficiente</div>
+                                    <div class="level-desc">Proyecto incompleto o baja calidad. UI poco atractiva. Performance deficiente. Múltiples bugs. Incumplimiento de plazos.</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="cell-content" data-criteria="ejecucion" data-score="0">
+                                    <div class="score-badge">0</div>
+                                    <div class="level-title">No Entregado</div>
+                                    <div class="level-desc">No entrega proyecto o no es funcional. No cumple requisitos básicos establecidos.</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="results-section">
+                <h2>Resultados de la Evaluación</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h4>Puntuación Total</h4>
+                        <div class="value" id="totalScore">0/20</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <h4>Porcentaje Obtenido</h4>
+                        <div class="value" id="percentage">0%</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <h4>Nivel de Desempeño</h4>
+                        <div class="value" id="level" style="font-size: 1.5em;">No Evaluado</div>
+                    </div>
+                </div>
+
+                <div class="criteria-breakdown">
+                    <h3>Desglose por Criterio</h3>
+                    <div class="criteria-item">
+                        <span class="criteria-name">1. Conocimientos Técnicos (25%)</span>
+                        <span class="criteria-score" id="score-tecnico">-</span>
+                    </div>
+                    <div class="criteria-item">
+                        <span class="criteria-name">2. Metodología de Trabajo (25%)</span>
+                        <span class="criteria-score" id="score-metodologia">-</span>
+                    </div>
+                    <div class="criteria-item">
+                        <span class="criteria-name">3. Competencias Personales (25%)</span>
+                        <span class="criteria-score" id="score-personal">-</span>
+                    </div>
+                    <div class="criteria-item">
+                        <span class="criteria-name">4. Ejecución y Calidad del Proyecto (25%)</span>
+                        <span class="criteria-score" id="score-ejecucion">-</span>
+                    </div>
+                </div>
+
+                <div class="final-evaluation">
+                    <h3>Evaluación Final</h3>
+                    <div class="final-grade" id="finalGrade">-</div>
+                    <div class="final-level" id="finalLevel">Complete la evaluación para ver los resultados</div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="printResults()">Imprimir Evaluación</button>
+                    <button class="btn" onclick="resetScores()">Reiniciar Evaluación</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scores = {
+            tecnico: null,
+            metodologia: null,
+            personal: null,
+            ejecucion: null
+        };
+
+        document.querySelectorAll('.cell-content').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const criteria = this.dataset.criteria;
+                const score = parseInt(this.dataset.score);
+                
+                document.querySelectorAll(`[data-criteria="${criteria}"]`).forEach(c => {
+                    c.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                scores[criteria] = score;
+                updateResults();
+            });
+        });
+
+        function updateResults() {
+            let total = 0;
+            let count = 0;
+            
+            // Actualizar scores individuales
+            for (let key in scores) {
+                const scoreElement = document.getElementById(`score-${key}`);
+                if (scores[key] !== null) {
+                    scoreElement.textContent = `${scores[key]}/5`;
+                    total += scores[key];
+                    count++;
+                } else {
+                    scoreElement.textContent = '-';
+                }
+            }
+            
+            // Calcular porcentaje
+            const percentage = (total / 20) * 100;
+            
+            // Actualizar displays
+            document.getElementById('totalScore').textContent = `${total}/20`;
+            document.getElementById('percentage').textContent = `${percentage.toFixed(0)}%`;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            
+            // Determinar nivel
+            let level = 'No Evaluado';
+            let gradeText = '-';
+            
+            if (count === 4) {
+                if (total >= 18) {
+                    level = 'Excelente';
+                    gradeText = 'A';
+                } else if (total >= 15) {
+                    level = 'Bueno';
+                    gradeText = 'B';
+                } else if (total >= 12) {
+                    level = 'Satisfactorio';
+                    gradeText = 'C';
+                } else if (total >= 8) {
+                    level = 'Insuficiente';
+                    gradeText = 'D';
+                } else {
+                    level = 'Deficiente';
+                    gradeText = 'F';
+                }
+                
+                document.getElementById('finalLevel').textContent = `El evaluado ha obtenido un nivel de desempeño: ${level}`;
+            } else {
+                document.getElementById('finalLevel').textContent = 'Complete todos los criterios para ver la evaluación final';
+            }
+            
+            document.getElementById('level').textContent = level;
+            document.getElementById('finalGrade').textContent = gradeText;
+        }
+
+        function resetScores() {
+            if (confirm('¿Está seguro que desea reiniciar la evaluación?')) {
+                for (let key in scores) {
+                    scores[key] = null;
+                }
+                
+                document.querySelectorAll('.cell-content').forEach(cell => {
+                    cell.classList.remove('selected');
+                });
+                
+                updateResults();
+            }
+        }
+
+        function printResults() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
